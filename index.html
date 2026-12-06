@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كم عمرك من وجهك؟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="panel">
+    <div class="eyebrow">تجربة ترفيهية • مقلب خفيف</div>
+    <h1>كم عمرك من وجهك؟</h1>
+    <p class="intro">افتح الكاميرا إذا رغبت، وخمّن اللعبة عمرك العجيب.</p>
+
+    <section id="cameraArea" class="camera-area">
+      <video id="video" autoplay playsinline muted hidden></video>
+      <canvas id="canvas" hidden></canvas>
+      <img id="preview" alt="معاينة الصورة" hidden>
+      <div id="placeholder" class="placeholder">الكاميرا متوقفة</div>
+    </section>
+
+    <div class="actions">
+      <button id="startCamera">تشغيل الكاميرا</button>
+      <button id="takePhoto" disabled>التقاط صورة</button>
+      <button id="retake" class="secondary" hidden>إعادة التصوير</button>
+    </div>
+
+    <label class="consent">
+      <input id="consent" type="checkbox">
+      أوافق على إرسال الصورة التي التقطتها بنفسي إلى صاحب اللعبة عبر تيليجرام.
+    </label>
+    <button id="sendPhoto" class="send" disabled>إرسال الصورة إلى تيليجرام</button>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <div id="result" class="result" hidden>
+      <div class="scan">جارٍ تحليل العمر...</div>
+      <div class="age" id="age"></div>
+      <p id="reveal"></p>
+      <div class="ghost" aria-hidden="true">👹</div>
+      <p class="small">هذه نتيجة عشوائية للضحك فقط، وليست تقديرًا حقيقيًا للعمر.</p>
+    </div>
+    <p class="privacy">لا تُلتقط صورة عند فتح الصفحة. لا تُرسل أي صورة إلا بعد التقاطها بنفسك وتحديد الموافقة والضغط على زر الإرسال.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
